@@ -1,0 +1,16 @@
+{
+  "indexes": [
+    {
+      "collectionGroup": "CallSigns",
+      "queryScope": "COLLECTION",
+      "fields": [
+        {
+          "fieldPath": "CallSign",
+          "order": "ASCENDING"
+        }
+      ]
+    }
+  ],
+  "fieldOverrides": []
+}
+

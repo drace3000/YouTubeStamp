@@ -1,0 +1,23 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // CallSigns collection rules
+    match /CallSigns/{document=**} {
+      // Allow read access to all users
+      allow read: if true;
+      
+      // Allow write access to all users (for development)
+      // TODO: In production, you should restrict this to authenticated users:
+      // allow write: if request.auth != null;
+      allow write: if true;
+      
+      // Validate data structure when writing
+      // allow create, update: if request.resource.data.keys().hasAll(['CallSign', 'FirstName', 'LastName'])
+      //   && request.resource.data.CallSign is string
+      //   && request.resource.data.FirstName is string
+      //   && request.resource.data.LastName is string;
+    }
+  }
+}
+
